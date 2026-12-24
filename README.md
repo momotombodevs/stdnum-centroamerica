@@ -155,7 +155,7 @@ Notas:
 - `format()` y `compact()` no validan: con un número inválido devuelven el texto limpio en mayúsculas, sin garantía de forma (`format('abc')` da `"ABC"` en `sv.dui` y `"AB-C"` en `gt.nit`). Valide antes de formatear.
 - En **Guatemala**, `CF` (consumidor final) no es un NIT y `gt.nit` lo rechaza. Si su formulario lo admite, acéptelo aparte: `$nit === 'CF' || Registry::isValid('gt.nit', $nit)`.
 
-- Las **MRZ** (zona de lectura mecánica de pasaportes y cédulas) se reciben con o sin saltos de línea. `Registry::parse()` devuelve los datos de una MRZ válida; las fechas quedan en `AAMMDD`, porque el siglo no se puede inferir. No se valida el número de pasaporte de cada país, solo la MRZ, que es un estándar público. El paquete valida pero no guarda ni registra nada.
+- Las **MRZ** (zona de lectura mecánica de pasaportes y cédulas) se reciben con o sin saltos de línea. `Registry::parse()` devuelve los datos de una MRZ válida; las fechas quedan en `AAMMDD`, porque el siglo no se puede inferir, y un nacimiento conocido solo en parte lleva `<<` en lo que falta (`7408<<`). No se valida el número de pasaporte de cada país, solo la MRZ, que es un estándar público. El paquete valida pero no guarda ni registra nada.
 
 - En **Panamá** tomo y asiento tienen longitud variable, así que el número solo se interpreta con guiones. Use `format()` para la forma canónica (`8-926-1601`); `compact()` quita los guiones.
 - En **Honduras**, `hn.identidad` acepta los códigos especiales de naturalizados (`0890`) y doble nacionalidad (`0880`).

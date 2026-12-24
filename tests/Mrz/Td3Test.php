@@ -25,6 +25,8 @@ class Td3Test extends DocumentTestCase
             'ICAO, en una línea' => [str_replace("\n", '', self::SPECIMEN)],
             'ICAO, en minúsculas' => [strtolower(self::SPECIMEN)],
             'sexo no especificado' => ["P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122<1204159ZE184226B<<<<<10"],
+            'día de nacimiento desconocido' => ["P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408<<7F1204159ZE184226B<<<<<10"],
+            'solo el año de nacimiento' => ["P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO74<<<<1F1204159ZE184226B<<<<<18"],
         ];
     }
 
@@ -41,6 +43,8 @@ class Td3Test extends DocumentTestCase
             'sexo inválido' => ["P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122Q1204159ZE184226B<<<<<10"],
             'tipo de documento inválido' => ["I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10"],
             'mes de nacimiento inválido' => ["P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7438122F1204159ZE184226B<<<<<10"],
+            'día de nacimiento a medias' => ["P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO74081<0F1204159ZE184226B<<<<<10"],
+            'vencimiento parcial' => ["P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204<<1ZE184226B<<<<<10"],
         ];
     }
 

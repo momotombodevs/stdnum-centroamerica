@@ -94,6 +94,53 @@ class MrzTest extends TestCase
         $this->assertSame(ValidationError::Component, (new Td3())->validate($mrz)->error);
     }
 
+    /** El ejemplo TD3 de ICAO con otra fecha de nacimiento o de vencimiento y sus dígitos recalculados. */
+    private static function td3WithDates(string $birth = '740812', string $expiry = '120415'): string
+    {
+        $l2 = 'L898902C36UTO' . $birth . AbstractMrz::checkDigit($birth) . 'F'
+            . $expiry . AbstractMrz::checkDigit($expiry) . 'ZE184226B<<<<<1';
+        $composite = AbstractMrz::checkDigit(substr($l2, 0, 10) . substr($l2, 13, 7) . substr($l2, 21, 22));
+
+        return str_pad('P<UTOERIKSSON<<ANNA<MARIA', 44, '<') . $l2 . $composite;
+    }
+
+    public function test_fecha_de_nacimiento_conocida_solo_en_parte(): void
+    {
+        // ICAO Doc 9303-3, 4.8: las posiciones desconocidas llevan `<`. Sin ejemplo oficial.
+        foreach (['7408<<', '74<<<<', '74<<12', '<<0812', '<<08<<', '<<<<31'] as $birth) {
+            $mrz = self::td3WithDates(birth: $birth);
+
+            $this->assertNull((new Td3())->validate($mrz)->error, $birth);
+            $this->assertSame($birth, (new Td3())->parse($mrz)?->birthDate);
+        }
+    }
+
+    public function test_una_fecha_parcial_imposible_es_un_error_de_componente(): void
+    {
+        foreach (['7413<<', '7400<<', '74<<32', '74<<00', '<<0230', '74081<', '7408<1', '7<0812', '<<<<<1'] as $birth) {
+            $this->assertSame(
+                ValidationError::Component,
+                (new Td3())->validate(self::td3WithDates(birth: $birth))->error,
+                $birth,
+            );
+        }
+    }
+
+    public function test_el_digito_de_una_fecha_parcial_se_verifica(): void
+    {
+        $mrz = str_replace('UTO7408<<', 'UTO7407<<', self::td3WithDates(birth: '7408<<'));
+
+        $this->assertSame(ValidationError::Checksum, (new Td3())->validate($mrz)->error);
+    }
+
+    public function test_el_vencimiento_no_puede_ser_parcial(): void
+    {
+        $this->assertSame(
+            ValidationError::Component,
+            (new Td3())->validate(self::td3WithDates(expiry: '1204<<'))->error,
+        );
+    }
+
     public function test_nombre_sin_apellido_es_un_error_de_componente(): void
     {
         $this->assertSame(

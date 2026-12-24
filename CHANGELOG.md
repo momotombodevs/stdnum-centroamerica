@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Corregido
+- `mrz.td1`, `mrz.td2` y `mrz.td3` aceptan una fecha de nacimiento conocida solo en parte, con `<<` en el año, el mes o el día que falta (`7408<<`), como dice ICAO Doc 9303-3, 4.8; antes solo admitían la fecha completa o toda desconocida. `parse()` la devuelve tal como aparece, así que `birthDate` puede traer `<<`: compruébelo antes de convertirla en una fecha.
+
 ### Documentación
 - `gt.dpi`: el código de los nacidos en el extranjero (0101) y de naturalizados y extranjeros domiciliados (municipio de inscripción) tiene fuente oficial, el Acuerdo de Directorio 59-2014 del RENAP, art. 5.
 

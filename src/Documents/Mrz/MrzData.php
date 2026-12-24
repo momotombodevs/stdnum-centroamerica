@@ -12,7 +12,7 @@ final class MrzData
      * @param string $issuingState código ICAO del emisor, p. ej. `GTM`
      * @param string $nationality código ICAO de la nacionalidad
      * @param string|null $sex `M`, `F` o `X`; null si no se especifica
-     * @param string|null $birthDate AAMMDD, o null si no se especifica
+     * @param string|null $birthDate AAMMDD, con `<<` en el año, el mes o el día que se desconozca, o null si no se especifica
      * @param string|null $expiryDate AAMMDD, o null si no se especifica
      * @param string $optionalData número personal u otros datos opcionales, sin relleno
      */
