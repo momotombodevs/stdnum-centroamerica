@@ -17,7 +17,8 @@ use StdNumCentroamerica\ValidationError;
  * Valida el formato, los componentes (tipo de documento, sexo, fechas, caracteres de
  * emisor, nacionalidad y nombre) y los dígitos de control del número de documento,
  * nacimiento, vencimiento, datos opcionales (TD3) y el compuesto. Una fecha
- * desconocida (`<<<<<<`) lleva `<` o `0` como dígito.
+ * desconocida (`<<<<<<`) lleva `<` o `0` como dígito. El nacimiento puede conocerse solo
+ * en parte: el año, el mes o el día que falta lleva `<<` (Doc 9303-3, 4.8).
  *
  * @implements ParsesNumbers<MrzData>
  */
@@ -167,7 +168,7 @@ abstract class AbstractMrz extends AbstractDocument implements GeneratesNumbers,
             && preg_match('/^[A-Z<]{3}$/', $fields->nationality) === 1
             && preg_match('/^[A-Z][A-Z<]*$/', $fields->name) === 1
             && in_array($fields->sex, ['M', 'F', 'X', '<'], true)
-            && self::validDate($fields->birth, $fields->birthCheck)
+            && self::validBirthDate($fields->birth, $fields->birthCheck)
             && self::validDate($fields->expiry, $fields->expiryCheck);
 
         return $valid ? null : ValidationError::Component;
@@ -199,6 +200,19 @@ abstract class AbstractMrz extends AbstractDocument implements GeneratesNumbers,
     private static function dateMatches(string $date, string $check): bool
     {
         return $date === '<<<<<<' || self::matches($date, $check);
+    }
+
+    /** Como {@see validDate()}, o con el año, el mes o el día desconocidos (`<<`). */
+    private static function validBirthDate(string $date, string $check): bool
+    {
+        if ($date === '<<<<<<' || preg_match('/^(?:\d{2}|<<){3}$/', $date) !== 1) {
+            return self::validDate($date, $check);
+        }
+
+        // Sin mes se admite cualquier día hasta 31, como en enero.
+        [, $month, $day] = str_split($date, 2);
+
+        return checkdate($month === '<<' ? 1 : (int) $month, $day === '<<' ? 1 : (int) $day, 2000);
     }
 
     /** Fecha AAMMDD válida, o desconocida (`<<<<<<` con dígito `<` o `0`). */

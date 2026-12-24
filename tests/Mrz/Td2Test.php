@@ -23,6 +23,8 @@ class Td2Test extends DocumentTestCase
             // Ejemplo de la especificación ICAO 9303 (Utopía)
             'ICAO, con saltos de línea' => [self::SPECIMEN],
             'ICAO, en una línea' => [str_replace("\n", '', self::SPECIMEN)],
+            'día de nacimiento desconocido' => ["I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408<<7F1204159<<<<<<<6"],
+            'solo el año de nacimiento' => ["I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO74<<<<1F1204159<<<<<<<4"],
         ];
     }
 
@@ -37,6 +39,8 @@ class Td2Test extends DocumentTestCase
             'dígito compuesto' => ["I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122F1204159<<<<<<<7"],
             'sexo inválido' => ["I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122Q1204159<<<<<<<6"],
             'tipo de documento inválido' => ["P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122F1204159<<<<<<<6"],
+            'día de nacimiento a medias' => ["I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO74081<0F1204159<<<<<<<6"],
+            'vencimiento parcial' => ["I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122F1204<<1<<<<<<<6"],
         ];
     }
 

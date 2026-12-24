@@ -24,6 +24,8 @@ class Td1Test extends DocumentTestCase
             'ICAO, con saltos de línea' => [self::SPECIMEN],
             'ICAO, en una línea' => [str_replace("\n", '', self::SPECIMEN)],
             'tarjeta pasaporte (tipo P)' => ["P<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"],
+            'día de nacimiento desconocido' => ["I<UTOD231458907<<<<<<<<<<<<<<<\n7408<<7F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"],
+            'solo el año de nacimiento' => ["I<UTOD231458907<<<<<<<<<<<<<<<\n74<<<<1F1204159UTO<<<<<<<<<<<4\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"],
         ];
     }
 
@@ -39,6 +41,8 @@ class Td1Test extends DocumentTestCase
             'sexo inválido' => ["I<UTOD231458907<<<<<<<<<<<<<<<\n7408122Q1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"],
             'mes de nacimiento inválido' => ["I<UTOD231458907<<<<<<<<<<<<<<<\n7438122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"],
             'tipo de documento inválido' => ["Q<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"],
+            'día de nacimiento a medias' => ["I<UTOD231458907<<<<<<<<<<<<<<<\n74081<0F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"],
+            'vencimiento parcial' => ["I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204<<1UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"],
         ];
     }
 
